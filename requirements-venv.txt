@@ -51,7 +51,7 @@ h11==0.16.0
 hf-xet==1.8.0
 httpcore==1.0.9
 httplib2==0.32.1
-httpx==0.28.1
+httpx==0.29.0
 huggingface_hub==1.33.0
 idna==3.20
 IMAPClient==3.1.0
@@ -106,7 +106,7 @@ pyflakes==4.0.3
 Pygments==2.21.0
 pylint==4.1.4
 pyOpenSSL==26.4.0
-pyotp==2.12.1
+pyotp==2.12.2
 pyparsing==3.3.3
 pypng==0.20220715.0
 pytest==9.2.0
@@ -135,7 +135,7 @@ srsly==2.5.6
 thinc==8.3.14
 threadpoolctl==3.8.0
 tokenizers==0.23.3
-tomlkit==0.15.2
+tomlkit==0.15.3
 tqdm==4.70.1
 typer-slim==0.24.0
 typing-inspection==0.4.5
