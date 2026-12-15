@@ -35,6 +35,19 @@ class TestModelAllowlist(unittest.TestCase):
         self.assertTrue(model_matches_allowlist(patterns, "gpt-4o-mini"))
         self.assertFalse(model_matches_allowlist(patterns, "gpt-4.1"))
 
+    def test_ollama_tag_suffix_matches_short_pattern(self):
+        patterns = ["bge-m3"]
+        self.assertTrue(model_matches_allowlist(patterns, "bge-m3:latest"))
+        self.assertTrue(model_matches_allowlist(patterns, "bge-m3"))
+        self.assertFalse(model_matches_allowlist(patterns, "bge-large"))
+
+    def test_optimize_registry_includes_qwen38(self):
+        from src.services.model_allowlist import resolve_allowlist_patterns
+
+        patterns = resolve_allowlist_patterns("ollama", "optimize")
+        self.assertIsNotNone(patterns)
+        self.assertTrue(model_matches_allowlist(patterns, "qwen3.8:27b"))
+
     @patch.dict(os.environ, {"AI_MODELS_OPENAI_BASE": "gpt-4o-mini,gpt-4.1-mini"}, clear=False)
     def test_env_overrides_registry(self):
         patterns = resolve_allowlist_patterns("openai", "base")

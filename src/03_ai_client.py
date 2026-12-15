@@ -174,8 +174,14 @@ PROVIDER_REGISTRY: Dict[str, Dict[str, Any]] = {
         "default_model_optimize": "llama3.2:3b",
         "models_embedding": ["all-minilm:22m", "bge-m3", "nomic-embed-text"],
         "models_base": ["llama3.2:1b", "llama3.2:3b", "phi3:mini"],
-        "models_optimize": ["llama3.2:3b", "qwen3:8b", "mistral", "llama3.2:1b"],
-        "models_audit": ["llama3.2:3b", "qwen3:8b"],
+        "models_optimize": [
+            "llama3.2:3b",
+            "qwen3:8b",
+            "qwen3.8:27b",
+            "mistral",
+            "llama3.2:1b",
+        ],
+        "models_audit": ["llama3.2:3b", "qwen3:8b", "qwen3.8:27b"],
         "models": [
             "all-minilm:22m",
             "llama3.2",

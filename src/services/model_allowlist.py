@@ -145,6 +145,9 @@ def model_matches_allowlist(patterns: Sequence[str], model_id: str) -> bool:
             return True
         if pat == model_id:
             return True
+        # Ollama-Tags: Registry-Pattern "bge-m3" soll "bge-m3:latest" treffen
+        if "*" not in pat and ":" not in pat and model_id.startswith(f"{pat}:"):
+            return True
     return False
 
 
